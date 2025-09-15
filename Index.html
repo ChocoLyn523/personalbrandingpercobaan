@@ -1,286 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>fifi — Personal Branding</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Branding — Cafe Vibe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg-1:#0e0f13; /* base */
-      --bg-2:#121523; /* card */
-      --txt:#e6e6f0; /* text */
-      --muted:#9aa0b4; /* muted */
-      --acc-1:#7c5cff; /* accent 1 */
-      --acc-2:#00d4ff; /* accent 2 */
-      --acc-3:#ff7ab6; /* accent 3 */
-      --glass: rgba(255,255,255,.06);
-      --radius: 20px;
-      --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+      --bg:#f7efe6;
+      --board:#2b2b2b;
+      --accent:#c77b45;
+      --muted:#7b6e65;
+      --glass: rgba(255,255,255,0.6);
     }
-
     *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;
-      color:var(--txt);
-      background: radial-gradient(1200px 800px at 10% -10%, rgba(124,92,255,.25), transparent 60%),
-                  radial-gradient(1200px 800px at 110% 10%, rgba(0,212,255,.15), transparent 60%),
-                  radial-gradient(1000px 700px at 50% 110%, rgba(255,122,182,.12), transparent 55%),
-                  var(--bg-1);
-      overflow-x:hidden;
-      scroll-behavior:smooth;
-    }
+    body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue";background:linear-gradient(180deg,#fffefd 0%, #f3ece4 100%);color:var(--board);min-height:100vh;overflow-x:hidden}
 
-    /* NAV */
-    .nav{
-      position:sticky; top:0; z-index:50;
-      display:flex; align-items:center; justify-content:space-between;
-      padding:14px 20px; backdrop-filter: blur(10px);
-      background: linear-gradient(180deg, rgba(14,15,19,.75), rgba(14,15,19,.35));
-      border-bottom:1px solid rgba(255,255,255,.06);
-    }
-    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
-    .logo{width:34px; height:34px; border-radius:12px;
-      background:linear-gradient(135deg,var(--acc-1),var(--acc-2)); box-shadow:var(--shadow)}
-    .nav a{color:var(--txt); text-decoration:none; margin:0 10px; font-weight:500; opacity:.9}
-    .nav a:hover{opacity:1}
+    /* Layout */
+    .wrap{display:grid;grid-template-columns:1fr 420px;gap:40px;max-width:1200px;margin:48px auto;padding:24px}
+    @media(max-width:980px){.wrap{grid-template-columns:1fr;padding:18px}.sidebar{order:2}}
 
-    .container{width:min(1100px, 92%); margin:0 auto}
+    /* Left main card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.8), var(--glass));border-radius:20px;padding:36px;box-shadow:0 10px 30px rgba(30,30,30,0.08);position:relative;overflow:hidden}
+    .hero{display:flex;gap:20px;align-items:center}
+    .avatar{width:120px;height:120px;border-radius:14px;flex-shrink:0;background:linear-gradient(135deg,#f6d4b8,#d9b89d);display:grid;place-items:center;font-family:'Great Vibes',cursive;font-size:36px;color:var(--board);box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+    .who h1{margin:0;font-size:28px}
+    .who p{margin:6px 0 0;color:var(--muted)}
 
-    /* HERO */
-    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:30px; align-items:center; padding:70px 0 40px}
-    .hero h1{font-size:clamp(36px, 6vw, 70px); line-height:1.1; margin:0 0 12px}
+    /* cafe scene */
+    .scene{margin-top:20px;height:320px;border-radius:14px;background:linear-gradient(180deg,#f5efe6,#e8dfd6);position:relative;overflow:hidden;border:1px solid rgba(0,0,0,0.04)}
+    .table{position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,#caa683,#b8875f);border-top-left-radius:40px 18px;border-top-right-radius:40px 18px}
 
-    .gradient-text{background: linear-gradient(90deg, var(--acc-1), var(--acc-2), var(--acc-3));
-      -webkit-background-clip:text; background-clip:text; color:transparent}
+    /* animated coffee cup */
+    .cup{position:absolute;left:20%;bottom:90px;width:120px;height:120px;z-index:5}
+    .cup .body{width:100%;height:70%;background:#fff;border-radius:18px;border:6px solid #efe3d6;box-shadow:0 8px 20px rgba(0,0,0,0.12)}
+    .cup .handle{position:absolute;right:-22px;top:22px;width:38px;height:60px;border:6px solid #efe3d6;border-left:6px solid transparent;border-radius:50%}
+    .steam{position:absolute;left:38%;top:-30px;transform-origin:bottom center}
+    .steam span{display:block;width:14px;height:40px;border-radius:50%;opacity:0.12;margin:6px 0;filter:blur(6px);animation:float 3s ease-in-out infinite}
+    .steam span:nth-child(2){animation-delay:.4s;opacity:0.18}
+    .steam span:nth-child(3){animation-delay:.8s;opacity:0.14}
+    @keyframes float{0%{transform:translateY(0) scaleX(.9)}50%{transform:translateY(-26px) scaleX(1.05);opacity:.5}100%{transform:translateY(-58px) scaleX(.9);opacity:0}}
 
-    .subtitle{font-size:clamp(16px,2.5vw,22px); color:var(--muted); margin-bottom:20px}
+    /* floating lights */
+    .light{position:absolute;width:18px;height:18px;border-radius:50%;background:rgba(255,240,220,0.9);filter:blur(6px);opacity:.9}
+    .float1{top:10px;left:10%;animation:floatSide 6s ease-in-out infinite}
+    .float2{top:40px;right:12%;animation:floatSide 8s ease-in-out infinite}
+    .float3{top:80px;left:60%;animation:floatSide 10s ease-in-out infinite}
+    @keyframes floatSide{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(18px) translateX(6px)}100%{transform:translateY(0) translateX(0)}}
 
-    /* Typing effect */
-    .typing{display:inline-block; border-right:2px solid var(--acc-2); white-space:nowrap; overflow:hidden}
+    /* moving beans */
+    .bean{position:absolute;width:26px;height:16px;background:#6b3f23;border-radius:20px;transform:rotate(-25deg);box-shadow:inset -3px -3px 6px rgba(0,0,0,0.25)}
+    .bean::after{content:'';position:absolute;left:6px;top:2px;width:6px;height:10px;background:rgba(255,255,255,0.08);border-radius:4px}
+    .bean.m1{bottom:120px;left:10%;animation:slide 9s linear infinite}
+    .bean.m2{bottom:60px;left:0%;animation:slide 11s linear infinite}
+    .bean.m3{bottom:180px;right:6%;animation:slide 13s linear infinite}
+    @keyframes slide{0%{transform:translateX(-20%) rotate(-25deg) translateY(0)}100%{transform:translateX(140vw) rotate(10deg) translateY(-30px)}}
 
-    .hero-card{
-      background:var(--glass); border:1px solid rgba(255,255,255,.06);
-      padding:22px; border-radius:var(--radius); box-shadow:var(--shadow)
-    }
+    /* sidebar */
+    .sidebar{align-self:start}
+    .card.small{padding:20px;border-radius:16px}
+    .skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .chip{background:rgba(43,43,43,0.07);padding:8px 12px;border-radius:999px;font-weight:600}
 
-    .cta{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
-    .btn{appearance:none; border:none; border-radius:14px; padding:12px 18px; font-weight:700; cursor:pointer}
-    .btn-primary{background:linear-gradient(135deg,var(--acc-1),var(--acc-2)); color:white}
-    .btn-ghost{background:transparent; color:var(--txt); border:1px solid rgba(255,255,255,.12)}
-    .btn:hover{transform:translateY(-1px)}
+    /* buttons */
+    .btn{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#b7693f);color:white;text-decoration:none;font-weight:600;box-shadow:0 8px 16px rgba(199,123,69,0.12);transition:transform .18s ease}
+    .btn:active{transform:translateY(2px)}
 
-    /* MARQUEE */
-    .marquee-wrap{position:relative; overflow:hidden; margin:18px 0 0; border-radius:14px; border:1px solid rgba(255,255,255,.06)}
-    .marquee{display:flex; gap:40px; padding:12px 0; align-items:center; font-weight:700;
-      background:linear-gradient(90deg, rgba(124,92,255,.18), rgba(0,212,255,.18));
-      animation: scroll 20s linear infinite;
-    }
-    .marquee span{opacity:.95}
-    @keyframes scroll{
-      from{transform:translateX(0)} to{transform:translateX(-50%)}
-    }
+    /* footer nav */
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-size:14px}
 
-    /* SECTIONS */
-    section{padding:70px 0}
-    .section-title{font-size:28px; margin:0 0 14px}
-    .muted{color:var(--muted)}
+    /* parallax subtle */
+    .parallax{position:absolute;inset:0;pointer-events:none}
+    .parallax .layer{position:absolute;inset:auto}
+    .parallax .bg-shape{right:-10%;top:-8%;width:420px;height:420px;background:radial-gradient(circle at 20% 20%, rgba(199,123,69,0.08), transparent 40%);border-radius:50%}
 
-    .grid{display:grid; gap:16px}
-    .grid.cards{grid-template-columns:repeat(auto-fill, minmax(230px, 1fr))}
+    /* small interactive card */
+    .menu-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:rgba(255,255,255,0.6);backdrop-filter:blur(4px);cursor:pointer;transition:transform .18s,box-shadow .18s}
+    .menu-item:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,0.08)}
 
-    .card{background:var(--bg-2); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius);
-      padding:18px; box-shadow:var(--shadow); transition: transform .2s ease, border-color .2s}
-    .card:hover{transform:translateY(-6px); border-color: rgba(124,92,255,.6)}
-
-    .skills{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
-    .pill{border:1px solid rgba(255,255,255,.12); padding:8px 12px; border-radius:999px; font-size:14px}
-
-    /* FOOTER */
-    footer{padding:40px 0 70px; color:var(--muted); text-align:center}
-
-    /* RESPONSIVE */
-    @media (max-width: 880px){
-      .hero{grid-template-columns:1fr; padding-top:40px}
-    }
-
-    /* Scroll reveal */
-    .reveal{opacity:0; transform: translateY(18px); transition: .6s ease}
-    .reveal.show{opacity:1; transform:none}
+    /* tiny responsive tweaks */
+    @media(max-width:480px){.avatar{width:92px;height:92px;font-size:28px}.scene{height:220px}.wrap{gap:18px}}
   </style>
 </head>
 <body>
-  <header class="nav">
-    <div class="brand container">
-      <div class="logo" aria-hidden="true"></div>
-      <span>fifi</span>
-    </div>
-    <nav class="container" style="display:flex; justify-content:flex-end;">
-      <a href="#about">Tentang</a>
-      <a href="#skills">Skill</a>
-      <a href="#projects">Project</a>
-      <a href="#contact">Kontak</a>
-    </nav>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div>
-        <h1>Halo, aku <span class="gradient-text">fifi</span> 👋</h1>
-        <p class="subtitle">Aku seorang <span id="type" class="typing"></span></p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#projects">Lihat Project</a>
-          <a class="btn btn-ghost" href="#contact">Hire Me</a>
+  <div class="wrap">
+    <main class="card">
+      <div class="hero">
+        <div class="avatar">F</div>
+        <div class="who">
+          <h1>Fifi — Creative Designer</h1>
+          <p>Personal brand • cafe vibes • art & digital stuff</p>
+          <div style="margin-top:8px"><a class="btn" href="#about">Hire me</a></div>
         </div>
-        <div class="marquee-wrap" aria-hidden="true">
-          <div class="marquee">
-            <span>Branding</span>
-            <span>UI/UX</span>
-            <span>Web Design</span>
-            <span>Illustration</span>
-            <span>Front‑end</span>
-            <span>Content</span>
-            <span>Animation</span>
-            <!-- duplicate for seamless loop -->
-            <span>Branding</span>
-            <span>UI/UX</span>
-            <span>Web Design</span>
-            <span>Illustration</span>
-            <span>Front‑end</span>
-            <span>Content</span>
-            <span>Animation</span>
+      </div>
+
+      <div class="scene" id="scene">
+        <div class="parallax">
+          <div class="bg-shape layer" data-depth="0.02"></div>
+        </div>
+
+        <div class="cup" id="cup">
+          <div class="body"></div>
+          <div class="handle"></div>
+          <div class="steam">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="table"></div>
+
+        <div class="light float1"></div>
+        <div class="light float2"></div>
+        <div class="light float3"></div>
+
+        <div class="bean m1"></div>
+        <div class="bean m2"></div>
+        <div class="bean m3"></div>
+
+        <!-- tiny menu cards -->
+        <div style="position:absolute;right:28px;bottom:150px;display:flex;flex-direction:column;gap:12px">
+          <div class="menu-item" onclick="openSection('about')">
+            <div style="width:56px;height:38px;border-radius:8px;background:linear-gradient(180deg,#fff,#f6ece2);display:grid;place-items:center">Art</div>
+            <div>
+              <div style="font-weight:700">Digital Art</div>
+              <div style="font-size:13px;color:var(--muted)">Illustrations & OC</div>
+            </div>
+          </div>
+          <div class="menu-item" onclick="openSection('contact')">
+            <div style="width:56px;height:38px;border-radius:8px;background:linear-gradient(180deg,#fff,#f6ece2);display:grid;place-items:center">✉</div>
+            <div>
+              <div style="font-weight:700">Contact</div>
+              <div style="font-size:13px;color:var(--muted)">Let's collab</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="meta">
+        <div>Based in Jakarta • Open for work</div>
+        <div>Made with ☕ & pixels</div>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="card small">
+        <h3>Quick bio</h3>
+        <p style="color:var(--muted);margin-top:6px">Hai! Aku Fifi — suka kucing, donghua, dan digital art. Biar ramah, gaya cafe, dan vibes chill.</p>
+        <div class="skills">
+          <div class="chip">Illustration</div>
+          <div class="chip">Character Design</div>
+          <div class="chip">Branding</div>
+          <div class="chip">Motion</div>
+        </div>
+      </div>
+
+      <div class="card small" style="margin-top:14px">
+        <h4>Social</h4>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <a class="btn" href="#">Instagram</a>
+          <a class="btn" href="#" style="background:linear-gradient(90deg,#444,#222)">Behance</a>
+        </div>
+      </div>
+
+      <div class="card small" style="margin-top:14px">
+        <h4>Latest works</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="width:56px;height:56px;border-radius:8px;background:linear-gradient(180deg,#f6d4b8,#d9b89d)"></div>
+            <div>
+              <div style="font-weight:700">OC Series</div>
+              <div style="font-size:13px;color:var(--muted)">Character set</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="width:56px;height:56px;border-radius:8px;background:linear-gradient(180deg,#d7e4e1,#bcd9d4)"></div>
+            <div>
+              <div style="font-weight:700">Cafe Poster</div>
+              <div style="font-size:13px;color:var(--muted)">Promo art</div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="hero-card">
-        <h3 style="margin:0 0 6px">Quick Intro</h3>
-        <p class="muted" style="margin:0">Suka kucing, donghua, dan seni digital. Fokus bikin pengalaman web yang <em>slick</em> & estetik ✨</p>
-      </div>
-    </section>
 
-    <section id="about" class="reveal">
-      <h2 class="section-title">Tentang Aku</h2>
-      <p class="muted">Aku ngeblend desain sama koding biar hasilnya ga cuma cakep, tapi juga ngebut dan mudah dipakai. Lagi sering ngulik animasi CSS dan micro‑interaction biar website jadi hidup.</p>
-    </section>
-
-    <section id="skills" class="reveal">
-      <h2 class="section-title">Skill</h2>
-      <div class="skills">
-        <span class="pill">HTML5</span>
-        <span class="pill">CSS / Tailwind vibes</span>
-        <span class="pill">JavaScript</span>
-        <span class="pill">Figma</span>
-        <span class="pill">Illustration</span>
-        <span class="pill">Motion</span>
-      </div>
-    </section>
-
-    <section id="projects" class="reveal">
-      <h2 class="section-title">Project Pilihan</h2>
-      <div class="grid cards">
-        <article class="card">
-          <h3 style="margin:0 0 6px">Portfolio Grid</h3>
-          <p class="muted">Galeri responsif dengan hover animasi dan filter kategori.</p>
-        </article>
-        <article class="card">
-          <h3 style="margin:0 0 6px">Landing Page Anime Club</h3>
-          <p class="muted">Tema donghua, tipografi bold, dan marquee teks lari wkwkwk.</p>
-        </article>
-        <article class="card">
-          <h3 style="margin:0 0 6px">Storefront UI</h3>
-          <p class="muted">Komponen UI reusable buat e‑commerce sederhana.</p>
-        </article>
-        <article class="card">
-          <h3 style="margin:0 0 6px">Catto Sketch</h3>
-          <p class="muted">Koleksi ilustrasi kucing lucu — meong meong anjir gemoy.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="reveal">
-      <h2 class="section-title">Kontak</h2>
-      <div class="grid" style="grid-template-columns:1.2fr .8fr; gap:16px">
-        <form class="card" onsubmit="event.preventDefault(); alert('Makasih! Pesan kamu udah masuk ✨');">
-          <label>Nama
-            <input required placeholder="Isi namamu" style="width:100%; margin-top:6px" class="input" />
-          </label>
-          <label style="margin-top:10px">Email
-            <input type="email" required placeholder="nama@email.com" style="width:100%; margin-top:6px" class="input" />
-          </label>
-          <label style="margin-top:10px">Pesan
-            <textarea rows="4" required placeholder="Tulis pesanmu…" style="width:100%; margin-top:6px" class="input"></textarea>
-          </label>
-          <button class="btn btn-primary" style="margin-top:12px">Kirim</button>
-        </form>
-        <div class="card">
-          <h3 style="margin-top:0">Sosial</h3>
-          <div style="display:flex; gap:10px; flex-wrap:wrap">
-            <a class="pill" href="#" aria-label="Instagram">Instagram</a>
-            <a class="pill" href="#" aria-label="Dribbble">Dribbble</a>
-            <a class="pill" href="#" aria-label="GitHub">GitHub</a>
-            <a class="pill" href="#" aria-label="Behance">Behance</a>
-          </div>
-          <p class="muted" style="margin-top:14px">Email langsung aja: <a href="mailto:halo@fifi.dev" style="color:var(--txt)">halo@fifi.dev</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    © <span id="year"></span> fifi • Built with ❤️ + kopi
-  </footer>
-
-  <style>
-    /* Minimal form styling */
-    .input{background:rgba(255,255,255,.04); color:var(--txt); border:1px solid rgba(255,255,255,.08);
-      border-radius:12px; padding:10px 12px; outline:none}
-    .input:focus{border-color: rgba(124,92,255,.7)}
-  </style>
+    </aside>
+  </div>
 
   <script>
-    // Typing effect — loop words
-    const words = [
-      'Designer',
-      'Front‑end Developer',
-      'Content Creator',
-      'Ilustrator Kucing 🐱'
-    ];
-    const el = document.getElementById('type');
-    let i=0, j=0, deleting=false;
-    const speed = 90; // typing speed
-    const pause = 1000; // pause at end
+    // Parallax based on mouse move inside scene
+    (function(){
+      const scene = document.getElementById('scene');
+      const parallaxLayer = scene.querySelector('.bg-shape');
+      scene.addEventListener('mousemove', e => {
+        const rect = scene.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        parallaxLayer.style.transform = `translate(${x * -30}px, ${y * -20}px) rotate(${x * 6}deg)`;
+        // cup subtle sway
+        const cup = document.getElementById('cup');
+        cup.style.transform = `translate(${x * 6}px, ${Math.abs(y) * -6}px) rotate(${x * 3}deg)`;
+      });
+    })();
 
-    function type(){
-      const word = words[i % words.length];
-      if(!deleting){
-        el.textContent = word.slice(0, j++);
-        if(j > word.length){
-          deleting = true;
-          setTimeout(type, pause);
-          return;
-        }
-      }else{
-        el.textContent = word.slice(0, j--);
-        if(j < 0){
-          deleting = false; i++; j = 0;
-        }
-      }
-      setTimeout(type, deleting ? speed*0.5 : speed);
+    // Simple open section (demo)
+    function openSection(id){
+      if(id==='about') alert('Walawe — ini bagian About! (kamu bisa ganti isi ini dengan bio yang lebih lengkap)');
+      if(id==='contact') alert('Anjir, mau collab? Kirim DM ya!');
     }
-    type();
 
-    // Reveal on scroll
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
-    }, {threshold:.08});
-    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+    // Floating beans click interactions
+    document.querySelectorAll('.bean').forEach(b => {
+      b.addEventListener('click', ()=>{
+        b.animate([
+          {transform: 'scale(1) rotate(-25deg)'},
+          {transform: 'scale(1.2) rotate(-5deg)'},
+          {transform: 'scale(1) rotate(-25deg)'}
+        ],{duration:600,easing:'ease-out'})
+      })
+    })
 
-    // Set year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Tiny mobile tweak: tap to animate steam
+    document.getElementById('cup').addEventListener('click', ()=>{
+      const steam = document.querySelector('.steam');
+      steam.style.opacity = 0.92;
+      setTimeout(()=>steam.style.opacity = '', 900);
+    })
   </script>
 </body>
 </html>
